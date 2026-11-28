@@ -10,6 +10,24 @@ export function money(amount) {
   });
 }
 
+// Money with cents, for the subscription audit where $15.49 is not $15.
+export function moneyCents(amount) {
+  const value = Number(amount) || 0;
+  return "$" + value.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}
+
+// Whole months from one date to another, for goal deadlines:
+// "2026-11-27" to "2027-03-31" is 4 months.
+export function monthsUntil(fromIso, toIso) {
+  const from = String(fromIso).split("-").map(Number);
+  const to = String(toIso).split("-").map(Number);
+  if (from.length < 2 || to.length < 2) return 0;
+  return Math.max(0, (to[0] - from[0]) * 12 + (to[1] - from[1]));
+}
+
 export function signedMoney(amount, kind) {
   const sign = kind === "income" ? "+" : "−";
   return sign + money(amount);
