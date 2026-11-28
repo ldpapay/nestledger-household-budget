@@ -1,8 +1,12 @@
-// main.ts — NestLedger's hand-in program (Node 22, standard library only).
+// main.ts — NestLedger v2's hand-in program (Node 22, standard library only).
 //
-// The site itself is the plain static files under app/: an index.html
-// shell, one stylesheet, and small ES modules with one job each
-// (data, formatting, storage, views, routing). Nothing it runs, styles
+// v2 is the Alvarez family ledger for November 2026, denser than v1:
+// 48 dated transactions, 9 budgets ($3,844 planned), 6 savings goals,
+// 10 bills, 7 subscriptions, 7 sections (Dashboard, Transactions, Budget,
+// Goals, Bills, Insights, Reports) and 11 months of reports. The site
+// itself is the plain static files under app/: an index.html shell, one
+// stylesheet, and small ES modules with one job each (data, formatting,
+// storage, charts, views, insights, routing). Nothing it runs, styles
 // or shows loads over the network, and there is no build step.
 //
 // This program copies app/ and screenshots/ from beside this file into
